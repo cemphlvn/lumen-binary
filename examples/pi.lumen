@@ -1,0 +1,35 @@
+intent "show me pi"
+
+world {
+  domain: [0, 1]
+  precision: 0.001
+  max_depth: 4
+  sample_count: 16
+  backend: "typescript"
+  visual: "tree"
+  mode: "benchmark"
+  medium: "symbolic"
+}
+
+policy {
+  accuracy: 0.65
+  simplicity: 0.15
+  depth: 0.05
+  executability: 0.05
+  interpretability: 0.05
+  beauty: 0.01
+  novelty: 0.02
+  reproducibility: 0.02
+  physicality: 0.00
+}
+
+target pi
+
+compile eml {
+  search: "enumerative"
+  cache: true
+  carbon_aware: false
+}
+
+run
+explain

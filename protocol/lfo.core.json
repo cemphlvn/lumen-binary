@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "classes": {
+    "BeingContext": "Background condition under which something can appear-as something.",
+    "WorldState": "Field of constraints, affordances, media, and budgets.",
+    "AgentIntent": "Agent-relative orientation toward a desired form.",
+    "SemanticAttractor": "Cluster of features evoked by an intention.",
+    "MathematicalForm": "Formal structure extracted from semantic meaning.",
+    "OperationalPrimitive": "Machine-executable transformation unit.",
+    "EMLExpression": "Tree composed of the EML primitive.",
+    "EMLDAG": "Optimized DAG representation of an EML expression.",
+    "ExecutableArtifact": "Stabilized operation-structure ready for execution.",
+    "RuntimeSignal": "Observable output produced by execution.",
+    "Interpretation": "Return of the signal into human meaning."
+  },
+  "relations": [
+    { "name": "evokes", "domain": "AgentIntent", "range": "SemanticAttractor" },
+    { "name": "constrains", "domain": "SemanticAttractor", "range": "MathematicalForm" },
+    { "name": "approximatedBy", "domain": "MathematicalForm", "range": "EMLExpression" },
+    { "name": "optimizedInto", "domain": "EMLExpression", "range": "EMLDAG" },
+    { "name": "executedAs", "domain": "EMLDAG", "range": "RuntimeSignal" },
+    { "name": "interpretedAs", "domain": "RuntimeSignal", "range": "Interpretation" }
+  ]
+}

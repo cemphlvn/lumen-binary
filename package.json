@@ -1,0 +1,57 @@
+{
+  "name": "lumen-binary",
+  "version": "0.1.0",
+  "description": "A specification language for compiling semantic mathematical intentions into executable EML-only binary expression trees.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Cem and Lumen contributors",
+  "homepage": "https://github.com/your-org/lumen-binary",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/lumen-binary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/lumen-binary/issues"
+  },
+  "keywords": [
+    "compiler",
+    "dsl",
+    "symbolic-regression",
+    "eml",
+    "expression-tree",
+    "ontology",
+    "semantic-compilation"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "lumen": "./dist/cli/main.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "examples",
+    "protocol",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lumen": "tsx src/cli/main.ts",
+    "dev": "tsx src/cli/main.ts",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

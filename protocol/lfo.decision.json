@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "constants": [
+    { "name": "accuracy", "description": "Prefer lower mathematical error" },
+    { "name": "simplicity", "description": "Prefer smaller EML trees" },
+    { "name": "depth", "description": "Prefer shallower binary structures" },
+    { "name": "executability", "description": "Prefer trees that run stably" },
+    { "name": "interpretability", "description": "Prefer trees humans can inspect" },
+    { "name": "beauty", "description": "Prefer symmetric or elegant structures" },
+    { "name": "novelty", "description": "Reward discovered non-obvious forms" },
+    { "name": "reproducibility", "description": "Prefer results others can verify" },
+    { "name": "physicality", "description": "Prefer forms that map cleanly to runtime/signal" }
+  ]
+}

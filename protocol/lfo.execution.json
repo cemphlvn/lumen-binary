@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "environment_variables": [
+    { "name": "targetDomain", "type": "[number, number]" },
+    { "name": "precisionBudget", "type": "number" },
+    { "name": "computeBudgetMs", "type": "number" },
+    { "name": "maxTreeDepth", "type": "integer" },
+    { "name": "sampleCount", "type": "integer" },
+    { "name": "runtimeBackend", "type": "enum", "values": ["typescript", "wasm", "rust", "gpu", "optical_sim"] },
+    { "name": "visualMode", "type": "enum", "values": ["tree", "dag", "light_gate", "waveform"] },
+    { "name": "userIntent", "type": "enum", "values": ["education", "research", "art", "benchmark", "proof"] },
+    { "name": "mediumConstraint", "type": "enum", "values": ["digital", "analog", "photonic", "symbolic"] }
+  ]
+}

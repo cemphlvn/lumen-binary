@@ -1,0 +1,35 @@
+intent "create growth"
+
+world {
+  domain: [0, 2]
+  precision: 0.01
+  max_depth: 3
+  sample_count: 32
+  backend: "typescript"
+  visual: "waveform"
+  mode: "research"
+  medium: "digital"
+}
+
+policy {
+  accuracy: 0.5
+  simplicity: 0.2
+  depth: 0.1
+  executability: 0.1
+  interpretability: 0.05
+  beauty: 0.02
+  novelty: 0.01
+  reproducibility: 0.01
+  physicality: 0.01
+}
+
+target exp(x)
+
+compile eml {
+  search: "enumerative"
+  cache: true
+  carbon_aware: false
+}
+
+run
+explain

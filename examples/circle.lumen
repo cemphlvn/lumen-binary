@@ -1,0 +1,35 @@
+intent "draw a circle"
+
+world {
+  domain: [-3.14159, 3.14159]
+  precision: 0.01
+  max_depth: 3
+  sample_count: 64
+  backend: "typescript"
+  visual: "waveform"
+  mode: "art"
+  medium: "digital"
+}
+
+policy {
+  accuracy: 0.3
+  simplicity: 0.2
+  depth: 0.1
+  executability: 0.1
+  interpretability: 0.05
+  beauty: 0.2
+  novelty: 0.03
+  reproducibility: 0.01
+  physicality: 0.01
+}
+
+target cos(x)
+
+compile eml {
+  search: "enumerative"
+  cache: true
+  carbon_aware: false
+}
+
+run
+explain

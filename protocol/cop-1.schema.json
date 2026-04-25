@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen-binary.dev/schemas/cop-1.schema.json",
+  "title": "COP-1 Lumen Entity Packet",
+  "type": "object",
+  "required": ["id", "kind", "ontology", "content", "world", "provenance", "trace"],
+  "properties": {
+    "id": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "BeingContext",
+        "AgentIntent",
+        "SemanticAttractor",
+        "MathematicalForm",
+        "OperationalPrimitive",
+        "EMLExpression",
+        "EMLDAG",
+        "ExecutableArtifact",
+        "RuntimeSignal",
+        "Interpretation"
+      ]
+    },
+    "ontology": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "content": {},
+    "world": { "type": "object" },
+    "decisionPolicy": { "type": "object" },
+    "provenance": {
+      "type": "object",
+      "required": ["createdBy", "createdAt"],
+      "properties": {
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "parentId": { "type": "string" }
+      }
+    },
+    "trace": { "type": "array" }
+  }
+}
