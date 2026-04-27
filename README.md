@@ -1,39 +1,33 @@
 # Lumen Binary
 
-A small, open-source compiler that translates human-intuitive mathematical meanings into executable expression trees built from a single binary operation:
+> A small compiler for one quiet idea: that a great deal of mathematics
+> can be made from a single binary operation, and that the path from a
+> human-shaped intention to an executable signal is short enough to read.
 
 ```
-eml(x, y) = exp(x) - ln(y)
+eml(x, y) = exp(x) − ln(y)
 ```
 
-The pipeline:
+Lumen translates a phrase like *“make a wave”* into a chain of typed
+artifacts — an attractor, a target, a tree, a graph, a sampled signal —
+each carrying its own provenance, its own decision policy, and its own
+trace. The grammar above is the entire instruction set. Everything else
+is composition.
 
 ```
-intent → semantic attractor → mathematical form → EML tree → EML DAG → runtime signal → interpretation
+intent  →  attractor  →  form  →  EML tree  →  DAG  →  signal  →  interpretation
 ```
 
-Every transformation is a plugin. Every artifact is traced. Every compile records its decision policy, world state, and sustainability metrics.
-
-## Install
+## At a glance
 
 ```bash
 npm install
-npm run check
 npm test
-```
-
-## Quick start
-
-```bash
 npm run lumen "make a wave"
-npm run lumen examples/wave.lumen        # implicit
 npm run lumen run examples/wave.lumen
-npm run lumen explain examples/wave.lumen
-npm run lumen visualize examples/wave.lumen
-npm run lumen compile examples/wave.lumen
 ```
 
-## A `.lumen` file
+A `.lumen` file is a compile specification, not a program:
 
 ```lumen
 intent "make a wave"
@@ -63,40 +57,74 @@ run
 explain
 ```
 
-## Project layout
+What the compiler emits is not just an answer; it is a typed lineage.
+You can ask it `explain` and watch each transformation name itself.
+
+## What it actually does well
+
+`exp(x)` falls out of the search **exactly** as a three-node tree:
+
+```
+exp(x)  ≡  eml(x, 1)
+```
+
+Verified at five points to machine precision (see `scripts/verify-identities.ts`).
+Other identities the primitive carries cleanly:
+
+| expression       | value             |
+|------------------|-------------------|
+| `eml(0, 1)`      | `1`               |
+| `eml(1, 1)`      | `e`               |
+| `eml(2, 1)`      | `e²`              |
+| `eml(0, e)`      | `0`               |
+| `eml(ln 2, 1)`   | `2`               |
+
+For deeper targets — `sin(x)`, `cos(x)`, `π` — the depth-3 enumerative
+search returns the best tree it can within its budget, along with an
+honest loss number. That is the contract: a tree, a score, and the
+reasoning by which it won.
+
+## Architecture
 
 ```
 src/
-  core/         EML primitive, tree, eval, loss, DAG
-  protocol/    COP-1 entity packets, plugin interface, router
-  ontology/    LFO classes/relations, cross-ontology mappings, applications
-  plugins/     intent, semantic, math-form, search, optimizer, runtime, viz, interpretation
-  compiler/    pipeline + entrypoint + plugin registry
-  language/    .lumen tokenizer, parser, lowering
-  sustainability/  trace + estimate
-  cli/         CLI entry
-tests/          vitest
-examples/       wave, pi, growth, circle
-docs/           manifesto, ontology, protocol, language, sustainability, applications
-protocol/       JSON schemas
-.github/        CI, issue/PR templates, security policy
+  core/            EML primitive, tree, eval, loss, DAG
+  protocol/        COP-1 entity packets, plugin interface, router
+  ontology/        LFO categories, cross-ontology mappings, applications
+  plugins/         intent, semantic, math-form, search, optimizer, runtime, viz, interpretation
+  language/        .lumen tokenizer, parser, lowering
+  compiler/        pipeline + entrypoint + plugin registry
+  sustainability/  per-compile trace
+  cli/             CLI entry
 ```
+
+Every plugin declares which `EntityKind` it accepts and produces. The
+router picks the first plugin that can speak to the current packet.
+Adding a stage means adding one file; nothing else has to change.
+
+## What it does not claim
+
+Lumen is a compiler playground. It does not prove anything about
+consciousness, quantum mechanics, or new physics. The poetic frame in
+[`docs/manifesto.md`](docs/manifesto.md) is motivation, not a load-bearing claim. The code is
+defensible without it.
 
 ## Documentation
 
 - [Manifesto](docs/manifesto.md) — what the project is and is not
-- [Ontology (LFO)](docs/ontology.md) — categories used internally
-- [Protocol (COP-1)](docs/protocol.md) — how plugins talk
-- [Language](docs/language.md) — `.lumen` syntax
-- [Sustainability](docs/sustainability.md) — what metrics are tracked
-- [Applications](docs/applications.md) — what Lumen is genuinely useful for
+- [Language](docs/language.md) — `.lumen` syntax and semantics
+- [Protocol](docs/protocol.md) — the COP-1 packet and the plugin contract
+- [Ontology](docs/ontology.md) — LFO categories and cross-ontology mappings
+- [Sustainability](docs/sustainability.md) — what every compile records
+- [Applications](docs/applications.md) — where Lumen is genuinely useful
 - [Contributing](docs/contributing.md) — how to add a plugin
-- [Security](SECURITY.md) — disclosure policy
-- [Code of Conduct](CODE_OF_CONDUCT.md)
 
-## Honest scope
+## Status
 
-Lumen is a research-flavoured DSL for symbolic regression over a single binary primitive, with a deliberately small protocol design. It does **not** prove anything about consciousness, quantum computation, or new physics. The poetry in `docs/manifesto.md` is motivation. The code is defensible without it.
+Pre-`1.0`. The pipeline shape, the COP-1 packet, and the EML primitive
+are stable. The DSL grammar will gain keys and may tighten the `target`
+block before `1.0`; breaking changes will be announced in
+[`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
